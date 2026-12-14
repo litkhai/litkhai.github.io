@@ -11,9 +11,13 @@
       // /quantum-notes/ was the Pages path of litkhai/notes-on-quantum before the
       // rename; the site is now https://quantum.litkhai.dev. Its known pages have
       // stubs in quantum-notes/, anything else lands here.
-      var p = location.pathname, q = "/quantum-notes";
+      // /runpod-hols/ was the Pages path of litkhai/notes-on-runpod before its
+      // 2026-12-14 rename; the site is https://runpod.litkhai.dev, stubs in runpod-hols/.
+      var p = location.pathname, q = "/quantum-notes", r = "/runpod-hols";
       if (p === q || p.indexOf(q + "/") === 0) {
         location.replace("https://quantum.litkhai.dev" + (p.slice(q.length) || "/") + location.search + location.hash);
+      } else if (p === r || p.indexOf(r + "/") === 0) {
+        location.replace("https://runpod.litkhai.dev" + (p.slice(r.length) || "/") + location.search + location.hash);
       } else {
         location.replace("https://litkhai.dev" + p + location.search + location.hash);
       }
